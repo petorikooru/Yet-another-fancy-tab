@@ -1,0 +1,231 @@
+/* Modal Details */
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+#modal.hidden {
+  display: none;
+}
+
+#modal-box {
+  background: rgba(20,20,32,0.96);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 32px 28px;
+  width: 420px;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+#modal-box h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-section label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  display: block;
+  cursor: pointer;
+}
+
+.icon-choice {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-choice button {
+  flex: 1;
+  padding: 10px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-choice button.active {
+  background: rgba(186,230,253,0.2);
+  border-color: #bae6fd;
+  color: #bae6fd;
+}
+
+#icon-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#icon-preview img {
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+#modal-cancel {
+  background: rgba(255,255,255,0.05);
+  color: #cbd5e1;
+}
+
+#modal-cancel:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+#modal-save {
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+
+#modal-save:hover {
+  background: linear-gradient(135deg, #475569, #334155);
+  transform: translateY(-1px);
+}
+
+#category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  cursor: se-resize;
+  background: linear-gradient(135deg, transparent 40%, rgba(186,230,253,0.8) 40%);
+  border-radius: 0 0 10px 0;
+  z-index: 100;
+  opacity: 0.7;
+  display: none;
+}
+
+.resize-handle:hover {
+  opacity: 1;
+}
+
+.nf-icon {
+  font-family: "Symbols Nerd Font Mono Embedded", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Symbols Nerd Font", monospace;
+  font-style: normal;
+  font-weight: normal;
+  font-variant-ligatures: none;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#settings-btn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  transform: translateX(-1px);
+}
+
+.cat-align, .cat-orient {
+  display: none !important;
+}
+
+.layout-editing .cat-align,   .layout-editing .cat-orient {
+  display: flex !important;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.backup-actions .bg-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+#backup-status {
+  min-height: 1.2em;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #94a3b8;
+  opacity: 0.85;
+}
+
+#clock-wrap.clock-disabled {
+  display: none !important;
+}
+
+.toggle-row {
+  min-height: 36px;
+}
+
+.clock-controls-disabled .slider-row,   .clock-controls-disabled > div:not(.panel-title),   .clock-controls-disabled #reset-clock {
+  opacity: 0.45;
+}
+
+.clock-controls-disabled input:not(#clock-enabled),   .clock-controls-disabled select,   .clock-controls-disabled button {
+  pointer-events: none;
+}
+
+.clock-controls-disabled .toggle-row,   .clock-controls-disabled .toggle-row input {
+  opacity: 1;
+  pointer-events: auto;
+}

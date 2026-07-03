@@ -1,0 +1,172 @@
+/* Shortcuts */
+
+.cat-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+}
+
+.cat-header {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 0 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(148,163,184,0.7);
+}
+
+.cat-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(148,163,184,0.2), transparent);
+}
+
+.cat-count {
+  font-size: 0.65rem;
+  opacity: 0.5;
+  background: rgba(255,255,255,0.08);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+}
+
+.shortcut .icon {
+  width: var(--sc-size, 56px);
+  height: var(--sc-size, 56px);
+  border-radius: calc(var(--sc-size, 56px) * 0.25);
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.shortcut .icon img {
+  width: var(--sc-img-size, 32px);
+  height: var(--sc-img-size, 32px);
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.shortcut:hover .icon {
+  background: rgba(255,255,255,0.22);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.shortcut .label {
+  font-size: 0.72rem;
+  opacity: 0.88;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  max-width: calc(var(--sc-size, 56px) + 20px);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+  color: var(--sc-color, #ffffff);
+}
+
+.shortcut.add-btn .icon {
+  border-style: dashed;
+  border-color: rgba(255,255,255,0.35);
+  font-size: calc(var(--sc-size, 56px) * 0.45);
+  font-weight: 300;
+}
+
+.shortcut.add-btn {
+  opacity: 0.65;
+}
+
+.shortcut.add-btn:hover {
+  opacity: 1;
+}
+
+.shortcut .remove-btn, .shortcut .edit-btn {
+  display: none;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(15,15,26,0.85);
+  color: #fff;
+  font-size: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.25);
+  line-height: 1;
+  z-index: 10;
+  transition: all 0.1s ease;
+}
+
+.shortcut .remove-btn {
+  top: -5px;
+  right: -5px;
+}
+
+.shortcut .edit-btn {
+  top: -5px;
+  right: 16px;
+  font-size: 11px;
+  padding-bottom: 1px;
+}
+
+.shortcut:not(.add-btn):hover .remove-btn, .shortcut:not(.add-btn):hover .edit-btn {
+  display: flex;
+}
+
+.shortcut .remove-btn:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.shortcut .edit-btn:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.shortcut-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.shortcut.add-btn .icon .nf-icon,   .shortcut .remove-btn .nf-icon,   .shortcut .edit-btn .nf-icon {
+  font-family: "Symbols Nerd Font Mono Embedded", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 1em;
+  line-height: 1;
+  width: 1em;
+  height: 1em;
+}
+
+.shortcut.add-btn .icon .nf-icon {
+  font-size: calc(var(--sc-size, 56px) * 0.45);
+}

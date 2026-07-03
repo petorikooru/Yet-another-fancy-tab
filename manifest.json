@@ -1,0 +1,42 @@
+{
+  "name": "Yet Another Fancy Tab > w <",
+  "description": "Overrides the new tab page",
+  "manifest_version": 3,
+  "version": "1.0",
+
+  "icons": {
+    "16":  "assets/icon16.png",
+    "32":  "assets/icon32.png",
+    "48":  "assets/icon48.png",
+    "64":  "assets/icon64.png",
+    "128": "assets/icon128.png"
+  },
+
+  "incognito": "split",
+  "chrome_url_overrides": {
+    "newtab": "new-tab.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "new-tab@local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "tabs"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/SymbolsNerdFontMono-Regular.ttf"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

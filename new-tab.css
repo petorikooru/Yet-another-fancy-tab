@@ -1,0 +1,9 @@
+/* Main stylesheet: imports are ordered to preserve the original cascade. */
+@import url("./styles/01-base.css");
+@import url("./styles/02-notes.css");
+@import url("./styles/03-shortcuts.css");
+@import url("./styles/04-layout-controls.css");
+@import url("./styles/05-settings-panel.css");
+@import url("./styles/06-modal.css");
+@import url("./styles/07-responsive.css");
+@import url("./styles/08-overrides.css");

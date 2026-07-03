@@ -1,0 +1,653 @@
+/* Compact density + edit-mode-only snap button pass */
+
+#main {
+  padding: 16px;
+  gap: clamp(14px, 3.2vw, 26px);
+}
+
+#panel {
+  padding: 14px 14px 12px;
+  gap: 10px;
+}
+
+.tab-pane {
+  gap: 12px;
+}
+
+.panel-section {
+  gap: 8px;
+}
+
+.panel-title {
+  margin-bottom: 0;
+}
+
+.tab-bar {
+  margin-top: 8px;
+  margin-left: -4px;
+  margin-right: -4px;
+  margin-bottom: -6px;
+}
+
+.tab-btn {
+  padding: 8px 4px 7px;
+  border-radius: 14px;
+}
+
+.bg-options,   .icon-choice,   .backup-actions {
+  gap: 6px;
+}
+
+.bg-option,   .icon-choice button {
+  padding: 8px 7px;
+  border-radius: 11px;
+}
+
+input[type="text"],   input[type="url"],   select {
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+select {
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+input[type="color"] {
+  height: 34px;
+}
+
+#solidColor {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+#color-row {
+  gap: 10px;
+}
+
+.slider-row {
+  gap: 5px;
+}
+
+.notes-header {
+  padding: 8px 12px;
+}
+
+#notes-area,   #notes-preview {
+  padding: 12px 14px;
+}
+
+.cat-header {
+  gap: 8px;
+  margin: 8px 0 3px;
+}
+
+.shortcut {
+  padding: 4px;
+  gap: 5px;
+}
+
+.shortcut-inner {
+  gap: 5px;
+}
+
+#modal-box {
+  padding: 24px 22px;
+  gap: 14px;
+  border-radius: 22px;
+}
+
+.modal-section {
+  gap: 6px;
+}
+
+.modal-actions {
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-actions button {
+  padding: 11px 14px;
+}
+
+#icon-preview {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+}
+
+#icon-preview img {
+  max-width: 44px;
+  max-height: 44px;
+}
+
+#category-list {
+  gap: 4px;
+  padding-right: 6px;
+}
+
+.edit-layout-btn {
+  bottom: 24px;
+  left: 24px;
+  padding: 8px 14px;
+}
+
+.snap-btn {
+  bottom: 76px;
+  left: 24px;
+  z-index: 200;
+  padding: 8px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.98);
+}
+
+.layout-editing .snap-btn {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 700px) {
+  #main {
+    padding: calc(14px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+
+  #notes-area,     #notes-preview {
+    padding: 14px;
+  }
+
+  .cat-header {
+    row-gap: 6px;
+    margin-top: 6px;
+  }
+
+  .shortcut {
+    min-height: 70px;
+    padding: 4px;
+  }
+
+  #panel {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+
+  .tab-bar {
+    margin: 6px -12px calc(-12px - env(safe-area-inset-bottom));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .tab-btn {
+    min-height: 48px;
+    border-radius: 16px;
+    padding: 7px 4px 6px;
+  }
+
+  .bg-options,     .icon-choice,     .modal-actions {
+    gap: 8px;
+  }
+
+  #modal-box {
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+
+  .edit-layout-btn {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: calc(14px + env(safe-area-inset-left));
+    padding: 9px 14px;
+  }
+
+  .snap-btn {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    left: calc(14px + env(safe-area-inset-left));
+    padding: 7px 11px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+}
+
+/* Notes resizing + richer markdown rendering */
+
+#notes-widget {
+  width: min(100%, 620px);
+  max-width: none;
+  max-height: none;
+}
+
+.layout-editing #notes-widget {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.notes-task {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.notes-task input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin-top: 0.18em;
+}
+
+.notes-task-text {
+  flex: 1;
+  line-height: 1.45;
+  padding-top: 1px;
+}
+
+.notes-markdown-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 8px 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  background: rgba(0,0,0,0.16);
+}
+
+.notes-markdown-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.notes-markdown-table th,   .notes-markdown-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  vertical-align: top;
+}
+
+.notes-markdown-table th:last-child,   .notes-markdown-table td:last-child {
+  border-right: 0;
+}
+
+.notes-markdown-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.notes-markdown-table th {
+  color: var(--notes-accent);
+  font-weight: 700;
+  background: rgba(255,255,255,0.06);
+}
+
+.icon-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shortcut-text-icon {
+  font-family: "Symbols Nerd Font Mono Embedded", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Symbols Nerd Font", ui-monospace, monospace;
+  font-size: calc(var(--sc-size, 56px) * 0.42);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#icon-preview .shortcut-text-icon {
+  display: none;
+  font-size: 1.65rem;
+  color: #f8fafc;
+  max-width: 52px;
+}
+
+#icon-preview.text-preview img {
+  display: none;
+}
+
+#icon-preview.text-preview .shortcut-text-icon {
+  display: inline-flex;
+}
+
+@media (max-width: 700px) {
+  #notes-widget {
+    width: 100% !important;
+  }
+
+  .icon-choice {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* Shortcut text-icon clipping + modal layering fixes */
+
+#modal {
+  z-index: 340;
+}
+
+#modal-box {
+  position: relative;
+  z-index: 341;
+}
+
+.shortcut .icon.text-icon-host {
+  overflow: visible;
+  padding: 4px;
+}
+
+.shortcut .icon.text-icon-host .shortcut-text-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  line-height: 1.25;
+  letter-spacing: 0;
+  transform: translateY(0.02em);
+  font-size: clamp(1.1rem, calc(var(--sc-size, 56px) * 0.52), 3.1rem);
+}
+
+.shortcut .icon.text-icon-host .shortcut-text-icon.nerd-glyph-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+  transform: none;
+}
+
+#icon-preview.text-preview .shortcut-text-icon.nerd-glyph-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  max-width: 100%;
+  transform: none;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+body.modal-open #settings-btn,   body.modal-open .edit-layout-btn,   body.modal-open .snap-btn {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transform: translateY(8px) scale(0.96) !important;
+}
+
+@media (max-width: 700px) {
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  body.modal-open #main {
+    pointer-events: none;
+  }
+
+  #modal {
+    z-index: 340;
+  }
+
+}
+
+/* Mobile shortcut grid + shortcut modal animation polish */
+
+@keyframes shortcut-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+@keyframes shortcut-modal-sheet-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0.96;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+}
+
+@keyframes shortcut-modal-card-in {
+  from {
+    transform: translateY(10px) scale(0.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+}
+
+#modal:not(.hidden) {
+  animation: shortcut-modal-backdrop-in 0.18s ease both;
+}
+
+#modal:not(.hidden) #modal-box {
+  animation: shortcut-modal-card-in 0.18s ease both;
+}
+
+body:has(#modal:not(.hidden)) #settings-btn,   body:has(#modal:not(.hidden)) .edit-layout-btn,   body:has(#modal:not(.hidden)) .snap-btn,   body.modal-open #settings-btn,   body.modal-open .edit-layout-btn,   body.modal-open .snap-btn {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transform: translateY(8px) scale(0.96) !important;
+}
+
+@media (max-width: 700px) {
+  body:has(#modal:not(.hidden)),     body.modal-open {
+    overflow: hidden;
+  }
+
+  body:has(#modal:not(.hidden)) #main,     body.modal-open #main {
+    pointer-events: none;
+  }
+
+  #modal:not(.hidden) #modal-box {
+    animation: shortcut-modal-sheet-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform;
+  }
+
+}
+
+.notes-task-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  vertical-align: middle;
+}
+
+.notes-task-inline input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0 0.14em 0 0;
+  transform: translateY(0.08em);
+}
+
+.notes-markdown-table ul,   .notes-markdown-table ol {
+  margin: 4px 0;
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+.notes-markdown-table li {
+  margin: 2px 0;
+  padding-left: 0;
+}
+
+.notes-markdown-table td,   .notes-markdown-table th {
+  overflow: hidden;
+}
+
+.notes-markdown-table input[type="checkbox"] {
+  margin-right: 0.42em;
+  vertical-align: -0.15em;
+}
+
+/* Final compact UI audit overrides */
+
+#main {
+  gap: 24px;
+  padding: 16px;
+}
+
+#panel {
+  padding: 12px 12px 10px !important;
+  gap: 10px !important;
+}
+
+.settings-title {
+  margin: 0 0 4px !important;
+}
+
+.tab-pane {
+  gap: 10px !important;
+}
+
+.panel-section {
+  gap: 8px !important;
+}
+
+.bg-options, .icon-choice, .modal-actions {
+  gap: 6px !important;
+}
+
+.bg-option, .icon-choice button {
+  padding: 8px 8px !important;
+  border-radius: 10px !important;
+}
+
+input[type="text"], input[type="url"], select {
+  padding: 9px 11px !important;
+  border-radius: 10px !important;
+}
+
+input[type="color"] {
+  height: 34px !important;
+}
+
+.tab-btn {
+  padding: 8px 4px 6px !important;
+  border-radius: 12px !important;
+}
+
+.slider-row {
+  gap: 5px !important;
+}
+
+#notes-area, #notes-preview {
+  padding: 10px 12px !important;
+}
+
+.notes-header {
+  padding: 8px 12px !important;
+}
+
+#modal-box {
+  padding: 20px 18px !important;
+  gap: 12px !important;
+  border-radius: 20px !important;
+}
+
+.modal-section {
+  gap: 6px !important;
+}
+
+.modal-actions {
+  margin-top: 8px !important;
+}
+
+.modal-actions button {
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+}
+
+#category-list {
+  gap: 4px !important;
+  padding-right: 4px !important;
+}
+
+.shortcut.add-btn .icon .nf-icon,   .shortcut .remove-btn .nf-icon,   .shortcut .edit-btn .nf-icon,   #category-list .nf-icon {
+  font-family: "Symbols Nerd Font Mono Embedded", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Symbols Nerd Font", monospace !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.shortcut.add-btn .icon .nf-icon {
+  font-size: calc(var(--sc-size, 56px) * 0.45);
+}
+
+.notes-markdown-table ul, .notes-markdown-table ol {
+  padding-left: 1.2em !important;
+  list-style-position: outside !important;
+  margin: 4px 0 !important;
+}
+
+.notes-markdown-table li {
+  padding-left: 0 !important;
+  margin: 2px 0 !important;
+}
+
+@media (max-width: 700px) {
+  #main {
+    padding: 14px 12px calc(88px + env(safe-area-inset-bottom)) !important;
+    gap: 20px !important;
+  }
+
+  #panel {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #modal-box {
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom)) !important;
+  }
+
+}
+
+.edit-layout-btn {
+  gap: 8px;
+}
+
+.edit-layout-btn .nf-icon,   .cat-orient .nf-icon {
+  font-family: "Symbols Nerd Font Mono Embedded", "Symbols Nerd Font Mono", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Symbols Nerd Font", monospace !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+}

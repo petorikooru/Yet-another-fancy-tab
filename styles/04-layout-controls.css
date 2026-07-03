@@ -1,0 +1,47 @@
+/* Drag & Drop Controls */
+
+.edit-layout-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 200;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+.edit-layout-btn:hover, .edit-layout-btn.active {
+  background: rgba(186,230,253,0.3);
+}
+
+.snap-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 164px;
+  z-index: 100;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.snap-btn:hover, .snap-btn.active {
+  background: rgba(186,230,253,0.2);
+}

@@ -1,0 +1,75 @@
+/* Notes Widget */
+
+#notes-widget {
+  width: 100%;
+  min-width: 200px;
+  min-height: 160px;
+  max-width: 620px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.15);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--notes-accent);
+  cursor: default;
+}
+
+#notes-content-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  display: flex;
+}
+
+#notes-area, #notes-preview {
+  position: absolute;
+  inset: 0;
+  padding: 14px 16px;
+  color: var(--notes-color);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+}
+
+#notes-area {
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+  /* Use monospace only in edit mode. The Markdown preview keeps the UI font. */
+
+  font-family: var(--notes-editor-font);
+  letter-spacing: 0;
+  tab-size: 2;
+  display: none;
+}
+
+#notes-area::placeholder {
+  color: rgba(148,163,184,0.5);
+}
+
+#notes-area:focus {
+  background: rgba(0,0,0,0.15);
+}
+
+#notes-preview {
+  background: transparent;
+  cursor: text;
+}

@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Symbols Nerd Font Mono Embedded";
+  src: url("../fonts/SymbolsNerdFontMono-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blur: 0px;
+  --brightness: 1;
+  --contrast: 1;
+  --notes-accent: #bae6fd;
+  --notes-color: #f1f5f9;
+  --notes-editor-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  user-select: none;
+  background: #0f0f1a;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #1a1a2e;
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast));
+  transition: filter 0.2s ease;
+  z-index: 0;
+}
+
+#main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 32px;
+  padding: 20px;
+  transition: justify-content 0.25s ease, align-items 0.25s ease;
+}
+
+#clock-wrap {
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+#clock {
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 200;
+  letter-spacing: -2.5px;
+  line-height: 1;
+  transition: font-size 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+#date {
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 300;
+  opacity: 0.85;
+  margin-top: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: font-size 0.2s ease, color 0.2s ease;
+}
